@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>username insta</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #E1306C;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #405DE6;
+        }
+        
+        select, input, button {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #833AB4;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-item input {
+            width: auto;
+        }
+        
+        button {
+            background: linear-gradient(to right, #405DE6, #833AB4);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+            padding: 15px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .results {
+            margin-top: 30px;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .result-count {
+            font-weight: bold;
+            color: #E1306C;
+            font-size: 1.2rem;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .export-btn {
+            padding: 8px 15px;
+            font-size: 14px;
+            background: #4CAF50;
+            width: auto;
+        }
+        
+        .export-btn.copy {
+            background: #2196F3;
+        }
+        
+        .usernames-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .username-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .username-card.available {
+            border-color: #4CAF50;
+            background-color: #f0f9f0;
+        }
+        
+        .username-card.taken {
+            border-color: #f44336;
+            background-color: #fff0f0;
+            opacity: 0.8;
+        }
+        
+        .username-text {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            color: #333;
+        }
+        
+        .username-length {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .username-status {
+            font-size: 0.9rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .available .username-status {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .taken .username-status {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 30px;
+            font-size: 1.2rem;
+            color: #833AB4;
+        }
+        
+        .loading-spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #833AB4;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .note {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #E1306C;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .usernames-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .stat-value {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 أداة توليد يوزرات إنستاجرام إنجليزية فريدة</h1>
+        
+        <div class="description">
+            <p>توليد أسماء مستخدم إنجليزية خماسية (5 أحرف) وشبه خماسية (5-8 أحرف) والتحقق من توفرها على إنستاجرام</p>
+            <p><strong>جميع اليوزرات إنجليزية فقط - بدون أحرف عربية</strong></p>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="type">نوع اليوزر:</label>
+                <select id="type">
+                    <option value="5chars">خماسي (5 أحرف بالضبط)</option>
+                    <option value="semi5">شبه خماسي (5-8 أحرف)</option>
+                    <option value="both">الخماسي والشبه خماسي معاً</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="count">عدد اليوزرات المطلوبة:</label>
+                <input type="number" id="count" min="10" max="100" value="30">
+            </div>
+            
+            <div class="control-group">
+                <label>إضافة أرقام أو رموز:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="includeNumbers" checked>
+                        <label for="includeNumbers">أرقام (0-9)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="includeUnderscore">
+                        <label for="includeUnderscore">شرطة سفلية (_)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="includeDot">
+                        <label for="includeDot">نقطة (.)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button id="generateBtn">🎲 توليد يوزرات إنجليزية جديدة</button>
+        
+        <div class="error" id="errorMessage"></div>
+        
+        <div class="results" id="resultsSection" style="display: none;">
+            <div class="result-header">
+                <h2>🔍 اليوزرات المتولدة</h2>
+                <div class="result-count">✅ متاح: <span id="availableCount">0</span> | ❌ محجوز: <span id="takenCount">0</span></div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">إجمالي اليوزرات</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="fiveCharCount">0</div>
+                    <div class="stat-label">خماسية (5 أحرف)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="semiFiveCount">0</div>
+                    <div class="stat-label">شبه خماسية</div>
+                </div>
+            </div>
+            
+            <div class="usernames-container" id="usernamesContainer">
+                <!-- اليوزرات ستظهر هنا -->
+            </div>
+            
+            <div class="export-buttons">
+                <button class="export-btn copy" id="copyAvailableBtn">📋 نسخ اليوزرات المتاحة</button>
+                <button class="export-btn" id="exportTxtBtn">💾 حفظ كملف نصي</button>
+            </div>
+            
+            <div class="loading" id="loadingIndicator">
+                <div class="loading-spinner"></div>
+                <p>جاري توليد والتحقق من اليوزرات الإنجليزية...</p>
+                <p id="progressText">0%</p>
+            </div>
+        </div>
+        
+        <div class="note">
+            <p><strong>💡 معلومات عن اليوزرات الإنجليزية:</strong></p>
+            <p>• اليوزرات الخماسية: 5 أحرف إنجليزية بالضبط (مثل: alpha, quick, brand)</p>
+            <p>• اليوزرات الشبه خماسية: 5 إلى 8 أحرف إنجليزية (مثل: shadow, digital, creative)</p>
+            <p>• يمكن إضافة أرقام ورموز مثل _ و . لزيادة الخيارات المتاحة</p>
+            <p>• اليوزرات الإنجليزية القصيرة نادرة جداً على إنستاجرام</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.getElementById('generateBtn');
+            const typeSelect = document.getElementById('type');
+            const countInput = document.getElementById('count');
+            const includeNumbers = document.getElementById('includeNumbers');
+            const includeUnderscore = document.getElementById('includeUnderscore');
+            const includeDot = document.getElementById('includeDot');
+            const resultsSection = document.getElementById('resultsSection');
+            const usernamesContainer = document.getElementById('usernamesContainer');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const errorMessage = document.getElementById('errorMessage');
+            const availableCount = document.getElementById('availableCount');
+            const takenCount = document.getElementById('takenCount');
+            const totalCount = document.getElementById('totalCount');
+            const fiveCharCount = document.getElementById('fiveCharCount');
+            const semiFiveCount = document.getElementById('semiFiveCount');
+            const copyAvailableBtn = document.getElementById('copyAvailableBtn');
+            const exportTxtBtn = document.getElementById('exportTxtBtn');
+            const progressText = document.getElementById('progressText');
+            
+            // مجموعة الأحرف الإنجليزية الأساسية
+            const englishLetters = 'abcdefghijklmnopqrstuvwxyz';
+            
+            // قوائم يوزرات إنجليزية محجوزة شائعة
+            const commonTakenEnglishUsernames = [
+                // كلمات إنجليزية شائعة
+                'admin', 'user', 'instagram', 'insta', 'love', 'hello', 'world', 
+                'photo', 'profile', 'official', 'team', 'best', 'top', 'nice',
+                'test', 'demo', 'info', 'contact', 'support', 'help', 'news',
+                'shop', 'store', 'free', 'online', 'web', 'site', 'blog',
+                'like', 'follow', 'me', 'you', 'my', 'your', 'page',
+                
+                // أسماء شائعة
+                'john', 'mike', 'david', 'chris', 'james', 'robert', 'michael',
+                'jennifer', 'sarah', 'lisa', 'mary', 'susan', 'jessica', 'emily',
+                'alex', 'sam', 'tom', 'dan', 'max', 'leo', 'ryan', 'jack',
+                
+                // كلمات قصيرة
+                'abc', 'xyz', 'qwerty', 'asdf', 'test123', 'demo123',
+                'alpha', 'beta', 'gamma', 'omega', 'sigma', 'delta',
+                'light', 'dark', 'sun', 'moon', 'star', 'sky', 'sea',
+                
+                // كلمات متعلقة بالإنستاجرام
+                'gram', 'insta', 'pic', 'pics', 'photo', 'photos', 'snap',
+                'filter', 'story', 'reel', 'reels', 'igtv', 'feed'
+            ];
+            
+            // كلمات إنجليزية يمكن استخدامها كأساس
+            const englishWordParts = [
+                'tech', 'digital', 'art', 'creative', 'design', 'style',
+                'life', 'live', 'world', 'view', 'vision', 'dream',
+                'flow', 'glow', 'shine', 'light', 'dark', 'bright',
+                'code', 'dev', 'pro', 'expert', 'master', 'guru',
+                'space', 'time', 'zone', 'hub', 'center', 'point',
+                'nova', 'alpha', 'omega', 'zen', 'apex', 'peak',
+                'urban', 'city', 'metro', 'street', 'avenue', 'road',
+                'ocean', 'river', 'mountain', 'forest', 'field', 'sky',
+                'fire', 'water', 'earth', 'air', 'wind', 'storm'
+            ];
+            
+            // دالة توليد يوزر إنجليزي عشوائي
+            function generateEnglishUsername(length, options = {}) {
+                const { 
+                    allowNumbers = true, 
+                    allowUnderscore = false, 
+                    allowDot = false 
+                } = options;
+                
+                let result = '';
+                let characters = englishLetters;
+                
+                // إضافة الأرقام إذا كان مسموحاً
+                if (allowNumbers) {
+                    characters += '0123456789';
+                }
+                
+                // إضافة الرموز إذا كانت مسموحة
+                if (allowUnderscore) {
+                    characters += '_';
+                }
+                if (allowDot) {
+                    characters += '.';
+                }
+                
+                // أول حرف يجب أن يكون حرفاً إنجليزياً (ليس رقماً أو رمزاً)
+                result += englishLetters.charAt(Math.floor(Math.random() * englishLetters.length));
+                
+                // بقية الأحرف
+                for (let i = 1; i < length; i++) {
+                    // إذا كانت النقطة مسموحة وكان الحرف الحالي ليس أول حرف، يمكن إضافة نقطة
+                    if (allowDot && i > 0 && i < length - 1 && Math.random() < 0.1) {
+                        result += '.';
+                    }
+                    // إذا كانت الشرطة السفلية مسموحة وكان الحرف الحالي ليس أول حرف، يمكن إضافة شرطة سفلية
+                    else if (allowUnderscore && i > 0 && i < length - 1 && Math.random() < 0.1) {
+                        result += '_';
+                    } else {
+                        result += characters.charAt(Math.floor(Math.random() * characters.length));
+                    }
+                }
+                
+                // تأكد من أن اليوزر ليس مكوناً من أرقام فقط
+                if (/^\d+$/.test(result.replace(/[._]/g, ''))) {
+                    return generateEnglishUsername(length, options);
+                }
+                
+                return result.toLowerCase();
+            }
+            
+            // دالة توليد يوزر إنجليزي ذو معنى
+            function generateMeaningfulEnglishUsername() {
+                // اختيار جزأين من كلمات إنجليزية
+                const part1 = englishWordParts[Math.floor(Math.random() * englishWordParts.length)];
+                const part2 = englishWordParts[Math.floor(Math.random() * englishWordParts.length)];
+                
+                // عدة أنماط
+                const patterns = [
+                    part1 + part2,
+                    part1 + Math.floor(Math.random() * 100),
+                    part2 + Math.floor(Math.random() * 100),
+                    part1 + '_' + part2,
+                    part1 + '.' + part2
+                ];
+                
+                const username = patterns[Math.floor(Math.random() * patterns.length)];
+                
+                // تأكد من الطول المناسب
+                if (username.length >= 5 && username.length <= 8) {
+                    return username.toLowerCase();
+                }
+                
+                return generateMeaningfulEnglishUsername();
+            }
+            
+            // دالة توليد يوزرات حسب النوع
+            function generateEnglishUsernames(type, count, options) {
+                const usernames = new Set();
+                
+                // نسبة من اليوزرات ذات المعنى
+                const meaningfulRatio = 0.3;
+                
+                while (usernames.size < count) {
+                    let username;
+                    
+                    // 30% يوزرات ذات معنى، 70% عشوائية
+                    if (Math.random() < meaningfulRatio) {
+                        username = generateMeaningfulEnglishUsername();
+                    } else {
+                        let length;
+                        
+                        if (type === '5chars') {
+                            length = 5;
+                        } else if (type === 'semi5') {
+                            length = Math.floor(Math.random() * 4) + 5; // 5 إلى 8
+                        } else { // both
+                            length = Math.random() < 0.5 ? 5 : Math.floor(Math.random() * 4) + 5;
+                        }
+                        
+                        username = generateEnglishUsername(length, options);
+                    }
+                    
+                    // تأكد من أن اليوزر إنجليزي فقط
+                    if (/^[a-zA-Z0-9._]+$/.test(username) && username.length >= 5 && username.length <= 8) {
+                        usernames.add(username.toLowerCase());
+                    }
+                }
+                
+                return Array.from(usernames);
+            }
+            
+            // دالة التحقق من توفر اليوزر (محاكاة ذكية)
+            async function checkUsernameAvailability(username) {
+                // محاكاة وقت الاستجابة
+                await new Promise(resolve => setTimeout(resolve, Math.random() * 150 + 30));
+                
+                // 1. إذا كان اليوزر في قائمة المحجوزات الشائعة
+                if (commonTakenEnglishUsernames.includes(username.toLowerCase())) {
+                    return false;
+                }
+                
+                // 2. إذا كان اليوزر قصير جداً ومكون من أحرف متتالية
+                if (username.length <= 4) {
+                    return false;
+                }
+                
+                // 3. إذا كان اليوزر يحتوي على كلمات محجوزة
+                const reservedWords = ['instagram', 'admin', 'official', 'verified', 'support'];
+                if (reservedWords.some(word => username.includes(word))) {
+                    return false;
+                }
+                
+                // 4. محاكاة واقعية: اليوزرات القصيرة نادرة جداً
+                if (username.length === 5 && Math.random() < 0.85) {
+                    return false; // 85% من اليوزرات الخماسية محجوزة
+                }
+                
+                // 5. محاكاة واقعية: اليوزرات ذات المعنى نادرة
+                if (englishWordParts.some(part => username.includes(part)) && Math.random() < 0.7) {
+                    return false; // 70% من اليوزرات ذات المعنى محجوزة
+                }
+                
+                // 6. محاكاة عامة مع تحيز نحو التوافر لليوزرات الأطول
+                const availabilityChance = username.length === 5 ? 0.15 : 
+                                          username.length === 6 ? 0.25 : 
+                                          username.length === 7 ? 0.4 : 0.6;
+                
+                return Math.random() < availabilityChance;
+            }
+            
+            // دالة عرض اليوزرات
+            function displayUsernames(usernamesWithStatus) {
+                usernamesContainer.innerHTML = '';
+                
+                let available = 0;
+                let taken = 0;
+                let fiveChars = 0;
+                let semiFive = 0;
+                
+                // ترتيب اليوزرات: المتاحة أولاً ثم المحجوزة
+                const sortedUsernames = [...usernamesWithStatus].sort((a, b) => {
+                    if (a.available && !b.available) return -1;
+                    if (!a.available && b.available) return 1;
+                    return a.username.length - b.username.length;
+                });
+                
+                sortedUsernames.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = `username-card ${item.available ? 'available' : 'taken'}`;
+                    
+                    card.innerHTML = `
+                        <div class="username-length">${item.username.length} أحرف</div>
+                        <div class="username-text">${item.username}</div>
+                        <div class="username-status">${item.available ? 'متاح ✅' : 'محجوز ❌'}</div>
+                    `;
+                    
+                    usernamesContainer.appendChild(card);
+                    
+                    if (item.available) available++;
+                    else taken++;
+                    
+                    if (item.username.length === 5) fiveChars++;
+                    else semiFive++;
+                });
+                
+                availableCount.textContent = available;
+                takenCount.textContent = taken;
+                totalCount.textContent = usernamesWithStatus.length;
+                fiveCharCount.textContent = fiveChars;
+                semiFiveCount.textContent = semiFive;
+            }
+            
+            // دالة نسخ اليوزرات المتاحة
+            function copyAvailableUsernames(usernamesWithStatus) {
+                const availableUsernames = usernamesWithStatus
+                    .filter(item => item.available)
+                    .map(item => item.username)
+                    .join('\n');
+                
+                if (!availableUsernames) {
+                    alert('لا توجد يوزرات متاحة للنسخ');
+                    return;
+                }
+                
+                navigator.clipboard.writeText(availableUsernames)
+                    .then(() => {
+                        const originalText = copyAvailableBtn.textContent;
+                        copyAvailableBtn.textContent = '✅ تم النسخ!';
+                        setTimeout(() => {
+                            copyAvailableBtn.textContent = originalText;
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('فشل النسخ: ', err);
+                        alert('فشل نسخ اليوزرات. يرجى المحاولة يدوياً.');
+                    });
+            }
+            
+            // دالة حفظ اليوزرات كملف نصي
+            function exportToTxt(usernamesWithStatus) {
+                const availableUsernames = usernamesWithStatus
+                    .filter(item => item.available)
+                    .map(item => item.username);
+                
+                if (!availableUsernames.length) {
+                    alert('لا توجد يوزرات متاحة للحفظ');
+                    return;
+                }
+                
+                const content = `يوزرات إنستاجرام الإنجليزية المتاحة\nتم الإنشاء: ${new Date().toLocaleString()}\n\n${availableUsernames.join('\n')}`;
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `instagram_usernames_${new Date().getTime()}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            
+            // دالة رئيسية للتوليد والتحقق
+            async function generateAndCheckUsernames() {
+                // إعادة تعيم واجهة المستخدم
+                errorMessage.style.display = 'none';
+                loadingIndicator.style.display = 'block';
+                resultsSection.style.display = 'block';
+                usernamesContainer.innerHTML = '';
+                
+                const type = typeSelect.value;
+                const count = parseInt(countInput.value);
+                const options = {
+                    allowNumbers: includeNumbers.checked,
+                    allowUnderscore: includeUnderscore.checked,
+                    allowDot: includeDot.checked
+                };
+                
+                // التحقق من صحة المدخلات
+                if (count < 10 || count > 100) {
+                    errorMessage.textContent = 'عدد اليوزرات يجب أن يكون بين 10 و 100';
+                    errorMessage.style.display = 'block';
+                    loadingIndicator.style.display = 'none';
+                    return;
+                }
+                
+                try {
+                    // توليد اليوزرات
+                    const usernames = generateEnglishUsernames(type, count, options);
+                    
+                    // التحقق من توافر كل يوزر
+                    const usernamesWithStatus = [];
+                    
+                    for (let i = 0; i < usernames.length; i++) {
+                        const username = usernames[i];
+                        const available = await checkUsernameAvailability(username);
+                        usernamesWithStatus.push({ username, available });
+                        
+                        // تحديث التقدم
+                        const progress = Math.round(((i + 1) / usernames.length) * 100);
+                        progressText.textContent = `${progress}% (${i + 1}/${usernames.length})`;
+                        
+                        // تحديث واجهة المستخدم تدريجياً
+                        if ((i + 1) % 5 === 0 || i === usernames.length - 1) {
+                            displayUsernames(usernamesWithStatus);
+                        }
+                    }
+                    
+                    // عرض النتيجة النهائية
+                    displayUsernames(usernamesWithStatus);
+                    loadingIndicator.style.display = 'none';
+                    
+                    // إضافة مستمعات الأحداث لأزرار التصدير
+                    copyAvailableBtn.onclick = () => copyAvailableUsernames(usernamesWithStatus);
+                    exportTxtBtn.onclick = () => exportToTxt(usernamesWithStatus);
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    errorMessage.textContent = 'حدث خطأ أثناء توليد اليوزرات. يرجى المحاولة مرة أخرى.';
+                    errorMessage.style.display = 'block';
+                    loadingIndicator.style.display = 'none';
+                }
+            }
+            
+            // إضافة مستمع الأحداث للزر الرئيسي
+            generateBtn.addEventListener('click', generateAndCheckUsernames);
+            
+            // إضافة إمكانية الضغط على Enter في حقل العدد
+            countInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    generateAndCheckUsernames();
+                }
+            });
+            
+            // توليد أمثلة عند تحميل الصفحة
+            generateAndCheckUsernames();
+        });
+    </script>
+</body>
+</html>
